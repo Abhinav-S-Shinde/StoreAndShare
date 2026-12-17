@@ -70,33 +70,9 @@ Live Demo (Coming Soon) | Powered by MERN + AWS
 
 ---
 
-## 📸 Screenshots
-
-### 👤 User Dashboard
-
-![User Dashboard](./client/src/assets/screenshots/user_dashboard.png)
-
-### 👥 Guest Dashboard
-
-![Guest Dashboard](./client/src/assets/screenshots/dashboard.png)
-
-### 📤 File Upload Panel
-
-![File Uploaded](./client/src/assets/screenshots/upload.png)
-
-### 🔗 File Share Options
-
-![File Share](./client/src/assets/screenshots/share.png)
-
-### 🔍 File Preview Window
-
-![File Preview](./client/src/assets/screenshots/file_preview.png)
-
 ## 📂 Project Structure
 
-![Project Structure](./client/src/assets/structure.png)
-
-> _The structure image above shows the separation of the React frontend (`client/`) and Node.js backend (`server/`), including components, routes, controllers, models, and config folders._
+The project separates the React frontend (`client/`) and Node.js backend (`server/`), including components, routes, controllers, models, and config folders.
 
 ---
 

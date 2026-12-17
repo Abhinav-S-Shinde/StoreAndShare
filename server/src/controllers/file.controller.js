@@ -375,7 +375,7 @@ const deleteFile = async (req, res) => {
      const { fileId } = req.params;
 
      try {
-        const file=await file.findById(fileId);
+        const file = await File.findById(fileId);
 
         if(!file){
           return res.status(404).json({error:'File not found'});
@@ -439,8 +439,8 @@ const updateFileStatus = async (req, res) => {
 }
 
 const updateFileExpiry = async (req, res) => {
-    const {fileId} = req.params;
-    const { expiresAt} = req.body;
+    const fileId = req.params.fileId || req.body.fileId;
+    const { expiresAt } = req.body;
 
     try{
        const file=await File.findById(fileId);
@@ -493,8 +493,8 @@ const updateAllFileExpiry = async (req, res) => {
 
 
 const updateFilePassword = async (req, res) => {
-  const { fileId } = req.params;
-  const { newPassword } = req.body;
+  const fileId = req.params.fileId || req.body.fileId;
+  const newPassword = req.body.newPassword || req.body.password;
 
   try {
     const file = await File.findById(fileId);
@@ -508,6 +508,7 @@ const updateFilePassword = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
     file.password = hashedPassword;
+    file.isPasswordProtected = true;
     await file.save();
 
     return res.status(200).json({ message: 'File password updated successfully' });
@@ -540,7 +541,10 @@ const searchFiles = async (req, res) => {
 };
 
 const showUserFiles = async (req, res) => {
-  const { userId } = req.params;
+  const userId = req.params.userId || req.query.userId;
+  if (!userId) {
+    return res.status(400).json({ error: 'userId is required' });
+  }
 
   try {
     const files = await File.find({ createdBy: userId });
@@ -674,11 +678,11 @@ const getDownloadCount = async (req, res) => {
 
 const resolveShareLink = async (req, res) => {
   const { code } = req.params;
-const shortUrl = `${process.env.BASE_URL}/f/${code}`;
-const file = await File.findOne({ shortUrl });
 
   try {
-    const file = await File.findOne({ shortUrl });
+    const file = await File.findOne({
+      shortUrl: { $in: [`/f/${code}`, `${process.env.BASE_URL}/f/${code}`] },
+    });
 
     if (!file) {
       return res.status(404).json({ error: "Invalid or expired link" });
